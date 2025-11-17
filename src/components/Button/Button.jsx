@@ -1,5 +1,5 @@
 import "./Button.css";
 
-export function Button() {
-  return <button className="button accent">Print</button>;
+export function Button({ text }) {
+  return <button className="button accent">{text}</button>;
 }

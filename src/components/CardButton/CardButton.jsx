@@ -1,5 +1,6 @@
 import "./CardButton.css";
 
-export function CardButton({ children }) {
-  return <button className="card-button">{children}</button>;
+export function CardButton({ children, className }) {
+  const cl = "card-button" + (className ? " " + className : "");
+  return <button className={cl}>{children}</button>;
 }
