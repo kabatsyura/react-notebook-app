@@ -1,35 +1,49 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { CardButton } from "./components/CardButton/CardButton";
+import { Header } from "./components/Header/Header";
+import { JournalAddButton } from "./components/JournalAddButton/JournalAddButton";
+import { JournalItem } from "./components/JournalItem/JournalItem";
+import { JournalList } from "./components/JournalList/JournalList";
+import { Body } from "./layouts/Body/Body";
+import { LeftPanel } from "./layouts/LeftPanel/LeftPanel";
+import "./App.css";
+import { JournalForm } from "./components/JournalForm/JournalForm";
 
 function App() {
-  const [count, setCount] = useState(0)
+  const data = [
+    {
+      title: "Подготовка к макету курсов",
+      date: new Date(),
+      text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
+    },
+    {
+      title: "Подготовка к макету курсов",
+      date: new Date(),
+      text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
+    },
+  ];
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <div className="app">
+      <LeftPanel>
+        <Header />
+        <JournalAddButton />
+        <JournalList>
+          {data.map((item) => (
+            <CardButton>
+              <JournalItem
+                title={item.title}
+                date={item.date}
+                text={item.text}
+              />
+            </CardButton>
+          ))}
+        </JournalList>
+      </LeftPanel>
+      <Body>
+        <JournalForm />
+      </Body>
+    </div>
+  );
 }
 
-export default App
+export default App;
