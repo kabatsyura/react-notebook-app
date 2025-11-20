@@ -10,18 +10,18 @@ import { JournalForm } from "./components/JournalForm/JournalForm";
 import { useState } from "react";
 
 const INITIAL_DATA = [
-  {
-    id: 1,
-    title: "Подготовка к макету курсов",
-    date: new Date(),
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
-  },
-  {
-    id: 2,
-    title: "Подготовка к макету курсов",
-    date: new Date(),
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
-  },
+  // {
+  //   id: 1,
+  //   title: "Подготовка к макету курсов",
+  //   date: new Date(),
+  //   text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
+  // },
+  // {
+  //   id: 2,
+  //   title: "Подготовка к макету курсов",
+  //   date: new Date(),
+  //   text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores voluptas minus officia, inventore harum, magni amet asperiores ipsum atque aliquam cupiditate enim quasi repellat facere sit neque quisquam? Hic, dicta?",
+  // },
 ];
 
 function App() {
@@ -30,7 +30,7 @@ function App() {
     setItem([
       ...items,
       {
-        id: Math.max(...oldItems.map((i) => i.id)) + 1,
+        id: items.length > 0 ? Math.max(...items.map((i) => i.id)) + 1 : 1,
         title: item.title,
         date: new Date(item.date),
         text: item.text,
@@ -52,15 +52,17 @@ function App() {
         <Header />
         <JournalAddButton />
         <JournalList>
-          {items.sort(sortItems).map((item) => (
-            <CardButton key={item.id}>
-              <JournalItem
-                title={item.title}
-                date={item.date}
-                text={item.text}
-              />
-            </CardButton>
-          ))}
+          {items.length === 0 && <p>Записей eще нет. Добавьте первую</p>}
+          {items.length > 0 &&
+            items.sort(sortItems).map((item) => (
+              <CardButton key={item.id}>
+                <JournalItem
+                  title={item.title}
+                  date={item.date}
+                  text={item.text}
+                />
+              </CardButton>
+            ))}
         </JournalList>
       </LeftPanel>
       <Body>
